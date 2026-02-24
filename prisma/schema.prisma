@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Pokemon {
+  id     Int           @id
+  name   String        @unique
+  sprite String
+  types  PokemonType[]
+
+  @@map("pokemon")
+}
+
+model PokemonType {
+  id        Int     @id @default(autoincrement())
+  type      String
+  pokemon   Pokemon @relation(fields: [pokemonId], references: [id], onDelete: Cascade)
+  pokemonId Int
+
+  @@index([type])
+  @@index([pokemonId])
+  @@map("pokemon_types")
+}
